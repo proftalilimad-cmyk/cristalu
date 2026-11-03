@@ -38,7 +38,7 @@ export function ServiceArea({ id = 'zone', index = '10' }: { id?: string; index?
 
               <div className="relative flex items-start justify-between gap-4">
                 <div>
-                  <p className="text-[0.62rem] uppercase tracking-[0.26em] text-ink-500">Royaume du Maroc · 9 villes</p>
+                  <p className="text-[0.62rem] uppercase tracking-[0.26em] text-ink-500">Royaume du Maroc · {cities.length} villes</p>
                   <AnimatePresence mode="wait">
                     <motion.p
                       key={active.id}
