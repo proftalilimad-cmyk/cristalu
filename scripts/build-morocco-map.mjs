@@ -102,6 +102,8 @@ const CITIES = [
   { id: 'oujda', name: 'Oujda', lat: 34.6814, lon: -1.9086 },
   { id: 'marrakech', name: 'Marrakech', lat: 31.6295, lon: -7.9811 },
   { id: 'agadir', name: 'Agadir', lat: 30.4278, lon: -9.5981 },
+  { id: 'laayoune', name: 'Laâyoune', lat: 27.1253, lon: -13.198 },
+  { id: 'dakhla', name: 'Dakhla', lat: 23.6848, lon: -15.956 },
 ]
 
 /* Barre d'échelle : unités de viewBox pour 300 km au centre du territoire */

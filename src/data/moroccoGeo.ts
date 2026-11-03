@@ -25,6 +25,8 @@ export const CITY_XY: Record<string, [number, number]> = {
   oujda: [934.8, 106.8],
   marrakech: [566.7, 327.8],
   agadir: [468.7, 412.8],
+  laayoune: [250.4, 641.3],
+  dakhla: [83.2, 872.2],
 }
 
 /** Barre d'échelle (300 km) exprimée en unités du viewBox. */
@@ -58,4 +60,6 @@ export const CITY_GEO: Record<string, { lat: number; lon: number }> = {
   oujda: { lat: 34.6814, lon: -1.9086 },
   marrakech: { lat: 31.6295, lon: -7.9811 },
   agadir: { lat: 30.4278, lon: -9.5981 },
+  laayoune: { lat: 27.1253, lon: -13.198 },
+  dakhla: { lat: 23.6848, lon: -15.956 },
 }

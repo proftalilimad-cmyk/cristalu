@@ -35,6 +35,8 @@ export const cities: City[] = [
   { id: 'oujda', name: 'Oujda', region: 'Oriental', verified: false, label: 'below' },
   { id: 'marrakech', name: 'Marrakech', region: 'Marrakech-Safi', verified: false, label: 'right' },
   { id: 'agadir', name: 'Agadir', region: 'Souss-Massa', verified: false, label: 'right' },
+  { id: 'laayoune', name: 'Laâyoune', region: 'Laâyoune-Sakia El Hamra', verified: false, label: 'right' },
+  { id: 'dakhla', name: 'Dakhla', region: 'Dakhla-Oued Ed-Dahab', verified: false, label: 'below' },
 ]
 
 export const allCitiesVerified = cities.every((c) => c.verified)
