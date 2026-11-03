@@ -33,6 +33,8 @@ export const IMAGE_BASES = [
   'real-flotte-1',
   'real-flotte-2',
   'real-facade-bardage-noir',
+  'real-avant-facade',
+  'real-avant-villa',
   'real-garde-corps-4',
   'real-manutention-verre-1',
   'real-piscine-villa',

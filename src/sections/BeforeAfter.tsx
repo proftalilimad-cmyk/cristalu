@@ -8,16 +8,16 @@ import { SmartImage } from '@/components/ui/SmartImage'
 const transformations = [
   {
     id: 'facade',
-    label: 'Façade · Rénovation',
-    before: { src: 'before' as const, caption: 'Menuiseries anciennes en bois, simple vitrage' },
-    after: { src: 'service-baie' as const, caption: 'Baie coulissante aluminium, double vitrage' },
+    label: 'Façade · Rénovation réelle',
+    before: { src: 'real-avant-facade' as const, caption: 'Façade ancienne, menuiseries bois simple vitrage — avant' },
+    after: { src: 'real-facade-bardage-noir' as const, caption: 'Bardage noir + menuiseries aluminium — après' },
     note: 'Le remplacement des menuiseries transforme la lumière, l’isolation et la valeur du logement.',
   },
   {
-    id: 'sejour',
-    label: 'Séjour · Ouverture',
-    before: { src: 'service-pvc' as const, caption: 'Ouverture étroite, apport de lumière limité' },
-    after: { src: 'service-baie' as const, caption: 'Grande baie vitrée sur terrasse' },
+    id: 'villa',
+    label: 'Villa · Piscine & Baies',
+    before: { src: 'real-avant-villa' as const, caption: 'Villa avant : fissures, volets bois, piscine abandonnée' },
+    after: { src: 'real-piscine-villa' as const, caption: 'Villa après : baies aluminium, piscine rénovée' },
     note: 'Élargir l’ouverture relie l’intérieur au jardin et multiplie la lumière naturelle.',
   },
 ]
