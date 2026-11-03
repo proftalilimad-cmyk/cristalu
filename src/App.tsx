@@ -20,6 +20,7 @@ import { Configurator } from '@/sections/Configurator'
 import { Process } from '@/sections/Process'
 import { WhyCristalu } from '@/sections/WhyCristalu'
 import { Architecture } from '@/sections/Architecture'
+import { Portfolio } from '@/sections/Portfolio'
 import { ServiceArea } from '@/sections/ServiceArea'
 import { Quote } from '@/sections/Quote'
 
@@ -69,6 +70,7 @@ export function App() {
         <Process />
         <WhyCristalu />
         <Architecture />
+        <Portfolio />
         <Quote />
       </main>
       <Footer />
