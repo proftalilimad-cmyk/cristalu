@@ -18,6 +18,7 @@ import { Logo } from './Logo'
 const legalLinks = [
   { label: 'Mentions légales', href: '#/mentions-legales' },
   { label: 'Politique de confidentialité', href: '#/politique-de-confidentialite' },
+  { label: 'Administration', href: '#admin' },
 ]
 
 export function Footer() {
