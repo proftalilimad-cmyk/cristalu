@@ -22,16 +22,19 @@ import { WhyCristalu } from '@/sections/WhyCristalu'
 import { Architecture } from '@/sections/Architecture'
 import { Portfolio } from '@/sections/Portfolio'
 import { ServiceArea } from '@/sections/ServiceArea'
+import { Usine } from '@/sections/Usine'
 import { Quote } from '@/sections/Quote'
+import { Admin } from '@/pages/Admin'
 
-/** Routage minimal par hash : pages légales + ancres de sections. */
-function useHashRoute(): LegalKind | null {
-  const [route, setRoute] = useState<LegalKind | null>(null)
+/** Routage minimal par hash : pages légales + ancres de sections + admin. */
+function useHashRoute(): LegalKind | 'admin' | null {
+  const [route, setRoute] = useState<LegalKind | 'admin' | null>(null)
 
   useEffect(() => {
     const parse = () => {
       const hash = window.location.hash.replace(/^#\/?/, '')
-      setRoute(hash === 'mentions-legales' || hash === 'politique-de-confidentialite' ? hash : null)
+      if (hash === 'admin') setRoute('admin')
+      else setRoute(hash === 'mentions-legales' || hash === 'politique-de-confidentialite' ? (hash as LegalKind) : null)
     }
     parse()
     window.addEventListener('hashchange', parse)
@@ -49,7 +52,8 @@ export function App() {
     if (route) window.scrollTo({ top: 0 })
   }, [route])
 
-  if (route) return <Legal kind={route} />
+  if (route === 'admin') return <Admin />
+  if (route) return <Legal kind={route as LegalKind} />
 
   return (
     <>
@@ -71,6 +75,7 @@ export function App() {
         <WhyCristalu />
         <Architecture />
         <Portfolio />
+        <Usine />
         <Quote />
       </main>
       <Footer />
