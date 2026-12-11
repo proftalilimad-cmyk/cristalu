@@ -1,24 +1,22 @@
 import { cn } from '@/lib/utils'
 
 /**
- * Marque CRISTALU MAROC — logo officiel fourni par l'entreprise
- * (fond blanc natif = plaque de lisibilité garantie sur tous les fonds).
- * Optimisé: WebP retina + PNG fallback, sans métadonnées.
+ * Marque CRISTALU MAROC — logo officiel
+ * Blanc (pour header sombre) / Noir (pour fond clair)
  */
 
-/** Symbole seul (C + chevron) — utilisé dans les panneaux flottants. */
-export function LogoMark({ className }: { className?: string }) {
+export function LogoMark({ className, tone = 'dark' }: { className?: string; tone?: 'light' | 'dark' }) {
+  const isLight = tone === 'light'
   return (
     <span
       className={cn(
-        'inline-flex items-center justify-center overflow-hidden rounded-lg border border-ink-900/10 bg-white shadow-[0_8px_22px_-14px_rgba(6,8,10,0.55)]',
+        'inline-flex items-center justify-center overflow-hidden rounded-lg shadow-[0_8px_22px_-14px_rgba(6,8,10,0.55)]',
+        isLight ? 'border border-white/15 bg-white/10' : 'border border-ink-900/10 bg-white',
         className,
       )}
     >
       <img
-        src="/images/logo-mark.png"
-        srcSet="/images/logo-mark.png 1024w"
-        sizes="48px"
+        src={isLight ? '/images/logo-mark-white.png' : '/images/logo-mark.png'}
         alt=""
         aria-hidden
         width={1024}
@@ -30,28 +28,41 @@ export function LogoMark({ className }: { className?: string }) {
   )
 }
 
-/** Logo complet « CRISTALU MAROC » — retina WebP + fallback PNG. */
 export function Logo({
-  tone: _tone,
+  tone = 'dark',
   className,
 }: {
-  /** Conservé pour compatibilité : le fond blanc natif s'adapte à tous les tons. */
   tone?: 'light' | 'dark'
   className?: string
 }) {
-  void _tone
+  const isLight = tone === 'light'
   return (
     <span className={cn('group inline-flex items-center', className)}>
-      <span className="inline-flex items-center overflow-hidden rounded-xl border border-white/70 bg-white shadow-[0_12px_32px_-18px_rgba(6,8,10,0.8)] transition-transform duration-700 group-hover:-translate-y-0.5">
+      <span
+        className={cn(
+          'inline-flex items-center overflow-hidden rounded-xl transition-transform duration-700 group-hover:-translate-y-0.5',
+          isLight
+            ? 'border border-white/15 bg-transparent shadow-none'
+            : 'border border-white/70 bg-white shadow-[0_12px_32px_-18px_rgba(6,8,10,0.8)]',
+        )}
+      >
         <picture>
           <source
             type="image/webp"
-            srcSet="/images/logo-cristalu-240.webp 240w, /images/logo-cristalu-360.webp 360w, /images/logo-cristalu-484.webp 484w, /images/logo-cristalu-720.webp 720w, /images/logo-cristalu-968.webp 968w"
+            srcSet={
+              isLight
+                ? '/images/logo-cristalu-white-240.webp 240w, /images/logo-cristalu-white-360.webp 360w, /images/logo-cristalu-white-484.webp 484w, /images/logo-cristalu-white-720.webp 720w, /images/logo-cristalu-white-968.webp 968w'
+                : '/images/logo-cristalu-240.webp 240w, /images/logo-cristalu-360.webp 360w, /images/logo-cristalu-484.webp 484w, /images/logo-cristalu-720.webp 720w, /images/logo-cristalu-968.webp 968w'
+            }
             sizes="(max-width: 768px) 180px, 240px"
           />
           <img
-            src="/images/logo-cristalu.png"
-            srcSet="/images/logo-cristalu-484.png 484w, /images/logo-cristalu-968.png 968w"
+            src={isLight ? '/images/logo-cristalu-white.png' : '/images/logo-cristalu.png'}
+            srcSet={
+              isLight
+                ? '/images/logo-cristalu-white-484.png 484w, /images/logo-cristalu-white-968.png 968w'
+                : '/images/logo-cristalu-484.png 484w, /images/logo-cristalu-968.png 968w'
+            }
             sizes="(max-width: 768px) 180px, 240px"
             alt="CRISTALU MAROC"
             width={484}

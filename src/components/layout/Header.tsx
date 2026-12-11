@@ -57,8 +57,6 @@ export function Header() {
     if (isDesktop && open) setOpen(false)
   }, [isDesktop, open])
 
-  const overHero = !scrolled
-
   return (
     <>
       <header
@@ -71,7 +69,7 @@ export function Header() {
       >
         <div className="container-x flex items-center justify-between gap-6">
           <a href="#accueil" className="shrink-0" aria-label="CRISTALU MAROC — retour à l’accueil">
-            <Logo tone={overHero ? 'dark' : 'dark'} />
+            <Logo tone="light" />
           </a>
 
           <nav className="hidden items-center gap-1 lg:flex" aria-label="Navigation principale">
@@ -150,7 +148,7 @@ export function Header() {
               transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
             >
               <div className="flex items-center justify-between">
-                <Logo tone="dark" />
+                <Logo tone="light" />
                 <button
                   type="button"
                   onClick={() => setOpen(false)}
