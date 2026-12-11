@@ -11,6 +11,7 @@ import { Eyebrow } from '@/components/ui/SectionHeading'
 import { Reveal, RevealText } from '@/components/ui/Reveal'
 
 const MAP_LEGEND = [
+  { label: 'Siège & usine — Kénitra', tone: 'bg-ink-900' },
   { label: 'Ville sélectionnée', tone: 'bg-accent-500' },
   { label: 'Zone à confirmer', tone: 'bg-alu-600' },
 ]
@@ -19,7 +20,7 @@ export function ServiceArea({ id = 'zone', index = '10' }: { id?: string; index?
   const [hovered, setHovered] = useState<string | null>(null)
   const [selected, setSelected] = useCity()
 
-  const activeId = hovered ?? selected?.id ?? 'tanger'
+  const activeId = hovered ?? selected?.id ?? 'kenitra'
   const active = cities.find((c) => c.id === activeId) ?? cities[0]
   const hours = val(siteConfig.hours)
 
@@ -146,8 +147,8 @@ export function ServiceArea({ id = 'zone', index = '10' }: { id?: string; index?
                         <MapPin className="size-5" strokeWidth={1.6} />
                       </span>
                       <div>
-                        <p className="font-display text-[1.05rem] tracking-tight text-ink-900">
-                          {selected ? selected.name : active.name}
+                        <p className="font-display flex items-center gap-2 text-[1.05rem] tracking-tight text-ink-900">
+                          {selected ? selected.name : active.name}{((selected ?? active) as any).hq && <span className="rounded-full bg-ink-900 px-2 py-0.5 text-[0.6rem] font-medium tracking-widest text-white">SIÈGE · USINE</span>}
                         </p>
                         <p className="text-[0.78rem] text-ink-500">
                           {selected ? selected.region : `${active.region} · sélectionnez pour confirmer`}

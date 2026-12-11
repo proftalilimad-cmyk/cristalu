@@ -182,6 +182,7 @@ export function MoroccoMap({ activeId, selectedName, onHover, onSelect, classNam
         const [x, y] = CITY_XY[city.id]
         const isActive = city.id === active.id
         const isSelected = city.name === selectedName
+        const isHQ = (city as any).hq === true
         const place = labelPlacement(city)
 
         return (
@@ -201,13 +202,16 @@ export function MoroccoMap({ activeId, selectedName, onHover, onSelect, classNam
             {/* Cible tactile confortable */}
             <circle r="46" fill="transparent" />
             <motion.circle
-              r={isActive ? 11 : 8.5}
-              fill={isActive ? '#c8102e' : isSelected ? '#e2494f' : '#6f777e'}
+              r={isHQ ? 13 : isActive ? 11 : 8.5}
+              fill={isHQ ? '#0B0D10' : isActive ? '#c8102e' : isSelected ? '#e2494f' : '#6f777e'}
               stroke="#ffffff"
               strokeWidth="3.4"
               animate={{ r: isActive ? 11 : 8.5 }}
               transition={{ type: 'spring', stiffness: 320, damping: 26 }}
             />
+            {isHQ && (
+              <circle r="20" fill="none" stroke="#0B0D10" strokeWidth="2.2" strokeDasharray="5 4" strokeOpacity="0.9" />
+            )}
             {isSelected && (
               <circle r="16" fill="none" stroke="#e2494f" strokeWidth="2.4" strokeOpacity="0.9" />
             )}
@@ -223,7 +227,7 @@ export function MoroccoMap({ activeId, selectedName, onHover, onSelect, classNam
                 isActive ? 'opacity-100' : 'opacity-[0.72] hover:opacity-100',
               )}
             >
-              {city.name}
+              {city.name}{isHQ ? ' ★' : ''}
             </text>
           </g>
         )

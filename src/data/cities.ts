@@ -27,7 +27,7 @@ export type City = {
 
 export const cities: City[] = [
   { id: 'tanger', name: 'Tanger', region: 'Tanger-Tétouan-Al Hoceïma', verified: true, label: 'right' },
-  { id: 'kenitra', name: 'Kénitra', region: 'Rabat-Salé-Kénitra', verified: true, label: 'above' },
+  { id: 'kenitra', name: 'Kénitra', region: 'Rabat-Salé-Kénitra', verified: true, label: 'above', hq: true },
   { id: 'rabat', name: 'Rabat', region: 'Rabat-Salé-Kénitra', verified: true, label: 'left' },
   { id: 'casablanca', name: 'Casablanca', region: 'Casablanca-Settat', verified: true, label: 'left' },
   { id: 'fes', name: 'Fès', region: 'Fès-Meknès', verified: true, label: 'right' },
